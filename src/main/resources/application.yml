@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: desafio-votacao
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:desafio-votacao;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
