@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-26T21:32:23-03:00  
-**Current Work:** T5 complete; waiting for approval to start T6
+**Last Updated:** 2026-04-27T08:57:57-03:00  
+**Current Work:** T6 complete; waiting for approval to start T7
 
 ## Recent Decisions
 
@@ -95,6 +95,13 @@ None.
 **Verification:** Agenda MockMvc tests passed; `./gradlew test` passed.  
 **Deviation:** Error body is not standardized yet because global error handling is planned for T9.
 
+### T6 voting session service and endpoint (2026-04-27)
+
+**Scope Completed:** Added session opening flow under `POST /api/v1/agendas/{agendaId}/sessions`.  
+**Rules Covered:** Explicit duration returns `201 Created`; missing duration defaults to 1 minute; nonexistent agenda returns `404 Not Found`; an existing active session returns `409 Conflict`; session opening is logged.  
+**Verification:** Session MockMvc tests passed; `./gradlew test` passed.  
+**Deviation:** Error body is not standardized yet because global error handling is planned for T9.
+
 ## Known Risks
 
 ### R-001: Duplicate votes under concurrency
@@ -120,7 +127,7 @@ None.
 
 ## Todos
 
-- [ ] Wait for approval before starting T6.
+- [ ] Wait for approval before starting T7.
 - [ ] Implement CPF bonus after the MVP test suite is passing.
 - [ ] Keep README commands aligned with the real Docker/Gradle setup once code exists.
 

@@ -133,11 +133,11 @@ T16
 
 **Done when**:
 
-- [ ] `POST /api/v1/agendas/{agendaId}/sessions` returns `201 Created`.
-- [ ] Missing `durationMinutes` defaults to 1 minute.
-- [ ] Nonexistent agenda returns `404 Not Found`.
-- [ ] Existing active session returns `409 Conflict`.
-- [ ] Logs include session opening.
+- [x] `POST /api/v1/agendas/{agendaId}/sessions` returns `201 Created`.
+- [x] Missing `durationMinutes` defaults to 1 minute.
+- [x] Nonexistent agenda returns `404 Not Found`.
+- [x] Existing active session returns `409 Conflict`.
+- [x] Logs include session opening.
 
 **Tests**: MockMvc session scenarios.  
 **Gate**: `./gradlew test`.
