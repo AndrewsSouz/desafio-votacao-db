@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-27T11:27:59-03:00  
-**Current Work:** T10 complete; waiting for approval to start T11
+**Last Updated:** 2026-04-27T11:38:47-03:00  
+**Current Work:** T12 complete; waiting for approval to start T13
 
 ## Recent Decisions
 
@@ -130,6 +130,21 @@ None.
 **Verification:** OpenAPI MockMvc tests passed; `./gradlew test` passed.  
 **Deviation:** None from SPEC/DESIGN.
 
+### T11 MVP automated test suite (2026-04-27)
+
+**Scope Completed:** Reviewed MVP MockMvc/JUnit coverage and added the missing valid `NAO` vote endpoint scenario.  
+**Rules Covered:** Agenda creation/validation, session durations and missing agenda, `SIM` and `NAO` votes, duplicate votes, missing/expired session rejections, result totals and standard error format are covered by automated tests.  
+**Verification:** Full test suite passed with `./gradlew test`.  
+**Deviation:** None from SPEC/DESIGN.
+
+### T12 CPF eligibility interface and fake client (2026-04-27)
+
+**Scope Completed:** Added `CpfEligibilityClient`, `CpfEligibilityResult` and deterministic `FakeCpfEligibilityClient`.  
+**Rules Covered:** Fake client can represent invalid CPF, `UNABLE_TO_VOTE` and `ABLE_TO_VOTE` through fixed CPF inputs; implementation is behind the interface for T13 integration.  
+**Decision:** The fake returns `INVALID` for null, non-numeric or non-11-digit CPFs, `UNABLE_TO_VOTE` for valid CPFs ending in `0`, and `ABLE_TO_VOTE` for other valid CPFs.  
+**Verification:** Fake CPF unit tests passed; `./gradlew test` passed.  
+**Deviation:** Voting service integration remains intentionally deferred to T13.
+
 ## Known Risks
 
 ### R-001: Duplicate votes under concurrency
@@ -155,7 +170,7 @@ None.
 
 ## Todos
 
-- [ ] Wait for approval before starting T11.
+- [ ] Wait for approval before starting T13.
 - [ ] Implement CPF bonus after the MVP test suite is passing.
 - [ ] Keep README commands aligned with the real Docker/Gradle setup once code exists.
 

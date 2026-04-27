@@ -221,14 +221,14 @@ T16
 
 **Done when**:
 
-- [ ] Create agenda success and invalid request are tested.
-- [ ] Open session with explicit and default duration is tested.
-- [ ] Session for missing agenda is tested.
-- [ ] `SIM` and `NAO` votes are tested.
-- [ ] Duplicate vote is tested.
-- [ ] Missing/expired session vote rejection is tested.
-- [ ] Result totals are tested.
-- [ ] Error format is tested.
+- [x] Create agenda success and invalid request are tested.
+- [x] Open session with explicit and default duration is tested.
+- [x] Session for missing agenda is tested.
+- [x] `SIM` and `NAO` votes are tested.
+- [x] Duplicate vote is tested.
+- [x] Missing/expired session vote rejection is tested.
+- [x] Result totals are tested.
+- [x] Error format is tested.
 
 **Tests**: JUnit and MockMvc.  
 **Gate**: `./gradlew test`.
@@ -242,10 +242,10 @@ T16
 
 **Done when**:
 
-- [ ] `CpfEligibilityClient` interface exists.
-- [ ] Fake implementation can represent invalid CPF, `ABLE_TO_VOTE` and `UNABLE_TO_VOTE`.
-- [ ] Voting code depends on the interface, not the concrete fake.
-- [ ] Test setup can control the returned CPF outcome deterministically.
+- [x] `CpfEligibilityClient` interface exists.
+- [x] Fake implementation can represent invalid CPF, `ABLE_TO_VOTE` and `UNABLE_TO_VOTE`.
+- [x] Voting code depends on the interface, not the concrete fake.
+- [x] Test setup can control the returned CPF outcome deterministically.
 
 **Tests**: unit tests for fake/client behavior where useful.  
 **Gate**: `./gradlew test`.
