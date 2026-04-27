@@ -205,9 +205,9 @@ T16
 
 **Done when**:
 
-- [ ] Swagger UI is available at `/swagger-ui.html`.
-- [ ] OpenAPI JSON is available at `/v3/api-docs`.
-- [ ] Endpoints and schemas are visible and understandable.
+- [x] Swagger UI is available at `/swagger-ui.html`.
+- [x] OpenAPI JSON is available at `/v3/api-docs`.
+- [x] Endpoints and schemas are visible and understandable.
 
 **Tests**: MockMvc smoke check for OpenAPI docs endpoint.  
 **Gate**: `./gradlew test`.

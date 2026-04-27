@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-27T10:55:12-03:00  
-**Current Work:** T9 complete; waiting for approval to start T10
+**Last Updated:** 2026-04-27T11:27:59-03:00  
+**Current Work:** T10 complete; waiting for approval to start T11
 
 ## Recent Decisions
 
@@ -123,6 +123,13 @@ None.
 **Verification:** Error handling MockMvc tests passed; `./gradlew test` passed.  
 **Deviation:** None from SPEC/DESIGN.
 
+### T10 OpenAPI/Swagger documentation (2026-04-27)
+
+**Scope Completed:** Added OpenAPI metadata configuration, endpoint summaries/descriptions and smoke tests for `/v3/api-docs` and `/swagger-ui.html`.  
+**Rules Covered:** OpenAPI JSON exposes the public `/api/v1` agenda, session, vote and result endpoints with readable operation text; schemas for request/response/error DTOs are present; Swagger UI shortcut redirects to the Springdoc UI.  
+**Verification:** OpenAPI MockMvc tests passed; `./gradlew test` passed.  
+**Deviation:** None from SPEC/DESIGN.
+
 ## Known Risks
 
 ### R-001: Duplicate votes under concurrency
@@ -148,7 +155,7 @@ None.
 
 ## Todos
 
-- [ ] Wait for approval before starting T10.
+- [ ] Wait for approval before starting T11.
 - [ ] Implement CPF bonus after the MVP test suite is passing.
 - [ ] Keep README commands aligned with the real Docker/Gradle setup once code exists.
 
