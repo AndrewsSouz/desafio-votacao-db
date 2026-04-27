@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-27T08:57:57-03:00  
-**Current Work:** T6 complete; waiting for approval to start T7
+**Last Updated:** 2026-04-27T09:25:10-03:00  
+**Current Work:** T7 complete; waiting for approval to start T8
 
 ## Recent Decisions
 
@@ -102,6 +102,13 @@ None.
 **Verification:** Session MockMvc tests passed; `./gradlew test` passed.  
 **Deviation:** Error body is not standardized yet because global error handling is planned for T9.
 
+### T7 vote service and endpoint (2026-04-27)
+
+**Scope Completed:** Added vote registration flow under `POST /api/v1/agendas/{agendaId}/votes`.  
+**Rules Covered:** Valid vote during an active session returns `201 Created`; invalid enum choice returns `400 Bad Request`; missing or expired session returns `409 Conflict`; duplicate vote returns `409 Conflict`; database uniqueness still reinforces duplicate protection.  
+**Verification:** Vote MockMvc tests passed; `./gradlew test` passed.  
+**Deviation:** Error body is not standardized yet because global error handling is planned for T9.
+
 ## Known Risks
 
 ### R-001: Duplicate votes under concurrency
@@ -127,7 +134,7 @@ None.
 
 ## Todos
 
-- [ ] Wait for approval before starting T7.
+- [ ] Wait for approval before starting T8.
 - [ ] Implement CPF bonus after the MVP test suite is passing.
 - [ ] Keep README commands aligned with the real Docker/Gradle setup once code exists.
 

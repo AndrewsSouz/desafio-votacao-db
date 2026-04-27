@@ -151,12 +151,12 @@ T16
 
 **Done when**:
 
-- [ ] `POST /api/v1/agendas/{agendaId}/votes` returns `201 Created` for valid vote.
-- [ ] Invalid choice returns `400 Bad Request`.
-- [ ] Missing or expired session returns `409 Conflict`.
-- [ ] Duplicate vote returns `409 Conflict`.
-- [ ] Database uniqueness protects concurrent duplicate votes.
-- [ ] Logs include accepted and rejected votes.
+- [x] `POST /api/v1/agendas/{agendaId}/votes` returns `201 Created` for valid vote.
+- [x] Invalid choice returns `400 Bad Request`.
+- [x] Missing or expired session returns `409 Conflict`.
+- [x] Duplicate vote returns `409 Conflict`.
+- [x] Database uniqueness protects concurrent duplicate votes.
+- [x] Logs include accepted and rejected votes.
 
 **Tests**: MockMvc vote scenarios, including duplicate vote.  
 **Gate**: `./gradlew test`.

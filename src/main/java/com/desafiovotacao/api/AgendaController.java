@@ -2,9 +2,12 @@ package com.desafiovotacao.api;
 
 import com.desafiovotacao.api.dto.AgendaResponse;
 import com.desafiovotacao.api.dto.CreateAgendaRequest;
+import com.desafiovotacao.api.dto.CreateVoteRequest;
 import com.desafiovotacao.api.dto.OpenSessionRequest;
+import com.desafiovotacao.api.dto.VoteResponse;
 import com.desafiovotacao.api.dto.VotingSessionResponse;
 import com.desafiovotacao.service.AgendaService;
+import com.desafiovotacao.service.VotingService;
 import com.desafiovotacao.service.VotingSessionService;
 import jakarta.validation.Valid;
 import java.net.URI;
@@ -22,10 +25,16 @@ public class AgendaController {
 
     private final AgendaService agendaService;
     private final VotingSessionService votingSessionService;
+    private final VotingService votingService;
 
-    public AgendaController(AgendaService agendaService, VotingSessionService votingSessionService) {
+    public AgendaController(
+            AgendaService agendaService,
+            VotingSessionService votingSessionService,
+            VotingService votingService
+    ) {
         this.agendaService = agendaService;
         this.votingSessionService = votingSessionService;
+        this.votingService = votingService;
     }
 
     @PostMapping
@@ -49,6 +58,17 @@ public class AgendaController {
         VotingSessionResponse response = votingSessionService.open(agendaId, request);
         return ResponseEntity
                 .created(URI.create("/api/v1/agendas/" + agendaId + "/sessions/" + response.id()))
+                .body(response);
+    }
+
+    @PostMapping("/{agendaId}/votes")
+    public ResponseEntity<VoteResponse> vote(
+            @PathVariable Long agendaId,
+            @Valid @RequestBody CreateVoteRequest request
+    ) {
+        VoteResponse response = votingService.vote(agendaId, request);
+        return ResponseEntity
+                .created(URI.create("/api/v1/agendas/" + agendaId + "/votes/" + response.id()))
                 .body(response);
     }
 }
