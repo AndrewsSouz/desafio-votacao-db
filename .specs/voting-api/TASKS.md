@@ -170,10 +170,10 @@ T16
 
 **Done when**:
 
-- [ ] `GET /api/v1/agendas/{agendaId}/result` returns totals by choice.
-- [ ] `APROVADO` when `SIM > NAO`.
-- [ ] `REPROVADO` when `SIM <= NAO`.
-- [ ] Query counts votes in database instead of loading all rows.
+- [x] `GET /api/v1/agendas/{agendaId}/result` returns totals by choice.
+- [x] `APROVADO` when `SIM > NAO`.
+- [x] `REPROVADO` when `SIM <= NAO`.
+- [x] Query counts votes in database instead of loading all rows.
 
 **Tests**: MockMvc result scenarios.  
 **Gate**: `./gradlew test`.

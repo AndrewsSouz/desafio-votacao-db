@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-27T09:25:10-03:00  
-**Current Work:** T7 complete; waiting for approval to start T8
+**Last Updated:** 2026-04-27T09:30:51-03:00  
+**Current Work:** T8 complete; waiting for approval to start T9
 
 ## Recent Decisions
 
@@ -109,6 +109,13 @@ None.
 **Verification:** Vote MockMvc tests passed; `./gradlew test` passed.  
 **Deviation:** Error body is not standardized yet because global error handling is planned for T9.
 
+### T8 result service and endpoint (2026-04-27)
+
+**Scope Completed:** Added result lookup under `GET /api/v1/agendas/{agendaId}/result`.  
+**Rules Covered:** Returns `SIM`, `NAO`, total votes and final result; `APROVADO` when `SIM > NAO`; `REPROVADO` when `SIM <= NAO`; missing agenda returns `404 Not Found`.  
+**Verification:** Result MockMvc tests passed; `./gradlew test` passed.  
+**Deviation:** None from SPEC/DESIGN.
+
 ## Known Risks
 
 ### R-001: Duplicate votes under concurrency
@@ -134,7 +141,7 @@ None.
 
 ## Todos
 
-- [ ] Wait for approval before starting T8.
+- [ ] Wait for approval before starting T9.
 - [ ] Implement CPF bonus after the MVP test suite is passing.
 - [ ] Keep README commands aligned with the real Docker/Gradle setup once code exists.
 
