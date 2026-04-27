@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-26T21:15:19-03:00  
-**Current Work:** T2 complete; starting T3
+**Last Updated:** 2026-04-26T21:18:51-03:00  
+**Current Work:** T3 complete; waiting for approval to start T4
 
 ## Recent Decisions
 
@@ -40,6 +40,13 @@
 **Trade-off:** High-volume tests are not part of the first implementation pass.  
 **Impact:** Keep database-side counts and constraints, but do not add cache, async processing or load tooling yet.
 
+### AD-006: Database-backed vote invariants (2026-04-26)
+
+**Decision:** Map `VoteChoice` as a string enum and enforce duplicate vote protection with a unique constraint on `(agenda_id, associate_id)`.  
+**Reason:** Keeps persisted values readable and reinforces the service rule at database level for concurrent requests.  
+**Trade-off:** Enum value names become part of the database contract.  
+**Impact:** Future vote choices require an explicit enum/database compatibility review.
+
 ## Active Blockers
 
 None.
@@ -58,6 +65,13 @@ None.
 **Scope Completed:** Added Dockerfile, Docker Compose services for app and PostgreSQL, named PostgreSQL volume, datasource environment variables and explicit app port `8080`.  
 **Automated Verification:** `./gradlew test` passed; `./gradlew bootJar` passed.  
 **Gate Status:** `docker compose up --build` confirmed by user in Docker-enabled environment.  
+**Deviation:** None from SPEC/DESIGN.
+
+### T3 domain model and persistence (2026-04-26)
+
+**Scope Completed:** Added `Agenda`, `VotingSession`, `Vote`, `VoteChoice` and Spring Data JPA repositories.  
+**Rules Covered:** `VoteChoice` only supports `SIM` and `NAO`; duplicate votes are constrained by `(agenda_id, associate_id)`; repositories support active session lookup, duplicate vote checks and database-side vote counts.  
+**Verification:** Repository-focused JPA tests passed; `./gradlew test` passed.  
 **Deviation:** None from SPEC/DESIGN.
 
 ## Known Risks
@@ -85,7 +99,7 @@ None.
 
 ## Todos
 
-- [ ] Implement T3 domain model and persistence.
+- [ ] Wait for approval before starting T4.
 - [ ] Implement CPF bonus after the MVP test suite is passing.
 - [ ] Keep README commands aligned with the real Docker/Gradle setup once code exists.
 

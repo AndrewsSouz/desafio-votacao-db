@@ -81,10 +81,10 @@ T16
 
 **Done when**:
 
-- [ ] Entities map to PostgreSQL tables.
-- [ ] `VoteChoice` supports only `SIM` and `NAO`.
-- [ ] Unique constraint prevents duplicate vote by `(agenda_id, associate_id)`.
-- [ ] Repository methods support active session lookup and vote counts.
+- [x] Entities map to PostgreSQL tables.
+- [x] `VoteChoice` supports only `SIM` and `NAO`.
+- [x] Unique constraint prevents duplicate vote by `(agenda_id, associate_id)`.
+- [x] Repository methods support active session lookup and vote counts.
 
 **Tests**: repository or service-backed persistence tests.  
 **Gate**: `./gradlew test`.
