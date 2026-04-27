@@ -116,10 +116,10 @@ T16
 
 **Done when**:
 
-- [ ] `POST /api/v1/agendas` returns `201 Created`.
-- [ ] `GET /api/v1/agendas/{agendaId}` returns `200 OK` for existing agenda.
-- [ ] Missing agenda returns `404 Not Found`.
-- [ ] Logs include agenda creation.
+- [x] `POST /api/v1/agendas` returns `201 Created`.
+- [x] `GET /api/v1/agendas/{agendaId}` returns `200 OK` for existing agenda.
+- [x] Missing agenda returns `404 Not Found`.
+- [x] Logs include agenda creation.
 
 **Tests**: MockMvc create/get agenda.  
 **Gate**: `./gradlew test`.

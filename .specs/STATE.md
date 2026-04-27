@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-26T21:26:11-03:00  
-**Current Work:** T4 complete; waiting for approval to start T5
+**Last Updated:** 2026-04-26T21:32:23-03:00  
+**Current Work:** T5 complete; waiting for approval to start T6
 
 ## Recent Decisions
 
@@ -88,6 +88,13 @@ None.
 **Verification:** MockMvc DTO validation tests passed; `./gradlew test` passed.  
 **Deviation:** None from TASKS. CPF remains deferred to T13 as planned.
 
+### T5 agenda service and endpoints (2026-04-26)
+
+**Scope Completed:** Added agenda service and REST controller for `POST /api/v1/agendas` and `GET /api/v1/agendas/{agendaId}`.  
+**Rules Covered:** Agenda creation returns `201 Created`; existing agenda lookup returns `200 OK`; missing agenda returns `404 Not Found`; agenda creation is logged.  
+**Verification:** Agenda MockMvc tests passed; `./gradlew test` passed.  
+**Deviation:** Error body is not standardized yet because global error handling is planned for T9.
+
 ## Known Risks
 
 ### R-001: Duplicate votes under concurrency
@@ -113,7 +120,7 @@ None.
 
 ## Todos
 
-- [ ] Wait for approval before starting T5.
+- [ ] Wait for approval before starting T6.
 - [ ] Implement CPF bonus after the MVP test suite is passing.
 - [ ] Keep README commands aligned with the real Docker/Gradle setup once code exists.
 
