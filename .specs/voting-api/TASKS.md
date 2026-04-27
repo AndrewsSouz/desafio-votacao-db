@@ -277,10 +277,10 @@ T16
 
 **Done when**:
 
-- [ ] CPF invalid returns `404 Not Found`.
-- [ ] CPF valid with `UNABLE_TO_VOTE` blocks the vote and does not persist it.
-- [ ] CPF valid with `ABLE_TO_VOTE` allows the existing valid vote flow.
-- [ ] Tests do not depend on random outcomes.
+- [x] CPF invalid returns `404 Not Found`.
+- [x] CPF valid with `UNABLE_TO_VOTE` blocks the vote and does not persist it.
+- [x] CPF valid with `ABLE_TO_VOTE` allows the existing valid vote flow.
+- [x] Tests do not depend on random outcomes.
 
 **Tests**: JUnit and MockMvc.  
 **Gate**: `./gradlew test`.

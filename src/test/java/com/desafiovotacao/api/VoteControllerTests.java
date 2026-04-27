@@ -1,5 +1,6 @@
 package com.desafiovotacao.api;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -64,7 +65,10 @@ class VoteControllerTests {
                 .andExpect(jsonPath("$.agendaId").value(agendaId))
                 .andExpect(jsonPath("$.associateId").value("associate-123"))
                 .andExpect(jsonPath("$.choice").value("SIM"))
+                .andExpect(jsonPath("$.cpf").doesNotExist())
                 .andExpect(jsonPath("$.createdAt", notNullValue()));
+
+        assertThat(voteRepository.count()).isEqualTo(1);
     }
 
     @Test
@@ -86,6 +90,7 @@ class VoteControllerTests {
                 .andExpect(jsonPath("$.agendaId").value(agendaId))
                 .andExpect(jsonPath("$.associateId").value("associate-456"))
                 .andExpect(jsonPath("$.choice").value("NAO"))
+                .andExpect(jsonPath("$.cpf").doesNotExist())
                 .andExpect(jsonPath("$.createdAt", notNullValue()));
     }
 
@@ -121,6 +126,8 @@ class VoteControllerTests {
                                 }
                                 """))
                 .andExpect(status().isNotFound());
+
+        assertThat(voteRepository.count()).isZero();
     }
 
     @Test
@@ -136,8 +143,10 @@ class VoteControllerTests {
                                   "cpf": "12345678900",
                                   "choice": "SIM"
                                 }
-                                """))
+                """))
                 .andExpect(status().isConflict());
+
+        assertThat(voteRepository.count()).isZero();
     }
 
     @Test

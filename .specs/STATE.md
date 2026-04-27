@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-27T12:51:27-03:00  
-**Current Work:** T13 complete; waiting for approval to start T14
+**Last Updated:** 2026-04-27T13:38:30-03:00  
+**Current Work:** T14 complete; waiting for approval to start T15
 
 ## Recent Decisions
 
@@ -152,6 +152,13 @@ None.
 **Verification:** CPF vote MockMvc scenarios passed; `./gradlew test` passed.  
 **Deviation:** None from SPEC/DESIGN.
 
+### T14 CPF bonus automated tests (2026-04-27)
+
+**Scope Completed:** Strengthened CPF voting tests with deterministic CPF inputs, persistence assertions and response assertions that CPF is not returned.  
+**Rules Covered:** Invalid CPF returns `404 Not Found` without persisting a vote; `UNABLE_TO_VOTE` returns `409 Conflict` without persisting a vote; `ABLE_TO_VOTE` allows vote persistence and keeps CPF out of `VoteResponse`.  
+**Verification:** Full test suite passed with `./gradlew test`.  
+**Deviation:** None from SPEC/DESIGN.
+
 ## Known Risks
 
 ### R-001: Duplicate votes under concurrency
@@ -177,7 +184,7 @@ None.
 
 ## Todos
 
-- [ ] Wait for approval before starting T14.
+- [ ] Wait for approval before starting T15.
 - [ ] Implement CPF bonus after the MVP test suite is passing.
 - [ ] Keep README commands aligned with the real Docker/Gradle setup once code exists.
 
