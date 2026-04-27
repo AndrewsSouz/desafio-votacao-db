@@ -67,6 +67,27 @@ class VoteControllerTests {
     }
 
     @Test
+    void registersNoVoteDuringActiveSession() throws Exception {
+        Long agendaId = createAgenda();
+        openSession(agendaId);
+
+        mockMvc.perform(post("/api/v1/agendas/{agendaId}/votes", agendaId)
+                        .contentType("application/json")
+                        .content("""
+                                {
+                                  "associateId": "associate-456",
+                                  "choice": "NAO"
+                                }
+                                """))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id", notNullValue()))
+                .andExpect(jsonPath("$.agendaId").value(agendaId))
+                .andExpect(jsonPath("$.associateId").value("associate-456"))
+                .andExpect(jsonPath("$.choice").value("NAO"))
+                .andExpect(jsonPath("$.createdAt", notNullValue()));
+    }
+
+    @Test
     void rejectsInvalidChoice() throws Exception {
         Long agendaId = createAgenda();
         openSession(agendaId);
