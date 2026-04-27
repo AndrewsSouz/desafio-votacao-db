@@ -82,6 +82,7 @@ class ErrorHandlingControllerTests {
                         .content("""
                                 {
                                   "associateId": "associate-123",
+                                  "cpf": "12345678901",
                                   "choice": "SIM"
                                 }
                                 """))
@@ -102,6 +103,7 @@ class ErrorHandlingControllerTests {
                         .content("""
                                 {
                                   "associateId": "associate-123",
+                                  "cpf": "12345678901",
                                   "choice": "TALVEZ"
                                 }
                                 """))

@@ -259,11 +259,11 @@ T16
 
 **Done when**:
 
-- [ ] `CreateVoteRequest` includes required `cpf`.
-- [ ] Invalid CPF returns `404 Not Found`.
-- [ ] Valid CPF with `UNABLE_TO_VOTE` blocks the vote.
-- [ ] Valid CPF with `ABLE_TO_VOTE` continues normal session, duplicate-vote and persistence validations.
-- [ ] CPF is not required to be returned in vote responses.
+- [x] `CreateVoteRequest` includes required `cpf`.
+- [x] Invalid CPF returns `404 Not Found`.
+- [x] Valid CPF with `UNABLE_TO_VOTE` blocks the vote.
+- [x] Valid CPF with `ABLE_TO_VOTE` continues normal session, duplicate-vote and persistence validations.
+- [x] CPF is not required to be returned in vote responses.
 
 **Tests**: MockMvc vote scenarios with controlled CPF outcomes.  
 **Gate**: `./gradlew test`.

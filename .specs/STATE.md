@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-27T11:38:47-03:00  
-**Current Work:** T12 complete; waiting for approval to start T13
+**Last Updated:** 2026-04-27T12:51:27-03:00  
+**Current Work:** T13 complete; waiting for approval to start T14
 
 ## Recent Decisions
 
@@ -145,6 +145,13 @@ None.
 **Verification:** Fake CPF unit tests passed; `./gradlew test` passed.  
 **Deviation:** Voting service integration remains intentionally deferred to T13.
 
+### T13 CPF validation integration (2026-04-27)
+
+**Scope Completed:** Added required `cpf` to `CreateVoteRequest` and integrated `CpfEligibilityClient` into `VotingService` before normal agenda/session/duplicate vote validations.  
+**Rules Covered:** Invalid CPF returns `404 Not Found`; valid CPF with `UNABLE_TO_VOTE` returns `409 Conflict`; valid CPF with `ABLE_TO_VOTE` continues the existing vote flow; vote responses still omit CPF.  
+**Verification:** CPF vote MockMvc scenarios passed; `./gradlew test` passed.  
+**Deviation:** None from SPEC/DESIGN.
+
 ## Known Risks
 
 ### R-001: Duplicate votes under concurrency
@@ -170,7 +177,7 @@ None.
 
 ## Todos
 
-- [ ] Wait for approval before starting T13.
+- [ ] Wait for approval before starting T14.
 - [ ] Implement CPF bonus after the MVP test suite is passing.
 - [ ] Keep README commands aligned with the real Docker/Gradle setup once code exists.
 

@@ -55,6 +55,7 @@ class VoteControllerTests {
                         .content("""
                                 {
                                   "associateId": "associate-123",
+                                  "cpf": "12345678901",
                                   "choice": "SIM"
                                 }
                                 """))
@@ -76,6 +77,7 @@ class VoteControllerTests {
                         .content("""
                                 {
                                   "associateId": "associate-456",
+                                  "cpf": "12345678901",
                                   "choice": "NAO"
                                 }
                                 """))
@@ -97,10 +99,45 @@ class VoteControllerTests {
                         .content("""
                                 {
                                   "associateId": "associate-123",
+                                  "cpf": "12345678901",
                                   "choice": "TALVEZ"
                                 }
                                 """))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void rejectsInvalidCpf() throws Exception {
+        Long agendaId = createAgenda();
+        openSession(agendaId);
+
+        mockMvc.perform(post("/api/v1/agendas/{agendaId}/votes", agendaId)
+                        .contentType("application/json")
+                        .content("""
+                                {
+                                  "associateId": "associate-123",
+                                  "cpf": "123",
+                                  "choice": "SIM"
+                                }
+                                """))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void rejectsCpfUnableToVote() throws Exception {
+        Long agendaId = createAgenda();
+        openSession(agendaId);
+
+        mockMvc.perform(post("/api/v1/agendas/{agendaId}/votes", agendaId)
+                        .contentType("application/json")
+                        .content("""
+                                {
+                                  "associateId": "associate-123",
+                                  "cpf": "12345678900",
+                                  "choice": "SIM"
+                                }
+                                """))
+                .andExpect(status().isConflict());
     }
 
     @Test
@@ -112,6 +149,7 @@ class VoteControllerTests {
                         .content("""
                                 {
                                   "associateId": "associate-123",
+                                  "cpf": "12345678901",
                                   "choice": "SIM"
                                 }
                                 """))
@@ -129,6 +167,7 @@ class VoteControllerTests {
                         .content("""
                                 {
                                   "associateId": "associate-123",
+                                  "cpf": "12345678901",
                                   "choice": "SIM"
                                 }
                                 """))
@@ -142,6 +181,7 @@ class VoteControllerTests {
         String vote = """
                 {
                   "associateId": "associate-123",
+                  "cpf": "12345678901",
                   "choice": "SIM"
                 }
                 """;

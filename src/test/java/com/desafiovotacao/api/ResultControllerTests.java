@@ -106,6 +106,7 @@ class ResultControllerTests {
                         .content("""
                                 {
                                   "associateId": "%s",
+                                  "cpf": "12345678901",
                                   "choice": "%s"
                                 }
                                 """.formatted(associateId, choice)))

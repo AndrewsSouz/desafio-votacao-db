@@ -4,6 +4,8 @@ import com.desafiovotacao.api.dto.CreateVoteRequest;
 import com.desafiovotacao.api.dto.VoteResponse;
 import com.desafiovotacao.domain.Agenda;
 import com.desafiovotacao.domain.Vote;
+import com.desafiovotacao.integration.cpf.CpfEligibilityClient;
+import com.desafiovotacao.integration.cpf.CpfEligibilityResult;
 import com.desafiovotacao.repository.AgendaRepository;
 import com.desafiovotacao.repository.VoteRepository;
 import com.desafiovotacao.repository.VotingSessionRepository;
@@ -24,19 +26,24 @@ public class VotingService {
     private final AgendaRepository agendaRepository;
     private final VotingSessionRepository votingSessionRepository;
     private final VoteRepository voteRepository;
+    private final CpfEligibilityClient cpfEligibilityClient;
 
     public VotingService(
             AgendaRepository agendaRepository,
             VotingSessionRepository votingSessionRepository,
-            VoteRepository voteRepository
+            VoteRepository voteRepository,
+            CpfEligibilityClient cpfEligibilityClient
     ) {
         this.agendaRepository = agendaRepository;
         this.votingSessionRepository = votingSessionRepository;
         this.voteRepository = voteRepository;
+        this.cpfEligibilityClient = cpfEligibilityClient;
     }
 
     @Transactional
     public VoteResponse vote(Long agendaId, CreateVoteRequest request) {
+        validateCpfEligibility(request.cpf());
+
         Agenda agenda = agendaRepository.findById(agendaId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pauta nao encontrada"));
 
@@ -66,6 +73,19 @@ public class VotingService {
                     request.associateId()
             );
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Associado ja votou nesta pauta", exception);
+        }
+    }
+
+    private void validateCpfEligibility(String cpf) {
+        CpfEligibilityResult result = cpfEligibilityClient.check(cpf);
+        if (result == CpfEligibilityResult.INVALID) {
+            LOGGER.warn("Vote rejected because CPF is invalid");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "CPF nao encontrado");
+        }
+
+        if (result == CpfEligibilityResult.UNABLE_TO_VOTE) {
+            LOGGER.warn("Vote rejected because CPF is unable to vote");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "CPF nao habilitado para votar");
         }
     }
 

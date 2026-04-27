@@ -61,6 +61,21 @@ class DtoValidationMockMvcTests {
                         .content("""
                                 {
                                   "associateId": "",
+                                  "cpf": "12345678901",
+                                  "choice": "SIM"
+                                }
+                                """))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void createVoteRequestRequiresCpf() throws Exception {
+        mockMvc.perform(post("/dto/votes")
+                        .contentType("application/json")
+                        .content("""
+                                {
+                                  "associateId": "associate-123",
+                                  "cpf": "",
                                   "choice": "SIM"
                                 }
                                 """))
@@ -74,6 +89,7 @@ class DtoValidationMockMvcTests {
                         .content("""
                                 {
                                   "associateId": "associate-123",
+                                  "cpf": "12345678901",
                                   "choice": "TALVEZ"
                                 }
                                 """))
