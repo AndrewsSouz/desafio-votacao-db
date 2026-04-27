@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-26T19:54:37-03:00  
-**Current Work:** T1 complete; waiting for approval to start T2
+**Last Updated:** 2026-04-26T21:15:19-03:00  
+**Current Work:** T2 complete; starting T3
 
 ## Recent Decisions
 
@@ -53,6 +53,13 @@ None.
 **Verification:** `./gradlew --version` starts Gradle 8.14.2 with Java 21; `./gradlew test` passed.  
 **Deviation:** None from SPEC/DESIGN.
 
+### T2 Docker Compose runtime (2026-04-26)
+
+**Scope Completed:** Added Dockerfile, Docker Compose services for app and PostgreSQL, named PostgreSQL volume, datasource environment variables and explicit app port `8080`.  
+**Automated Verification:** `./gradlew test` passed; `./gradlew bootJar` passed.  
+**Gate Status:** `docker compose up --build` confirmed by user in Docker-enabled environment.  
+**Deviation:** None from SPEC/DESIGN.
+
 ## Known Risks
 
 ### R-001: Duplicate votes under concurrency
@@ -78,7 +85,7 @@ None.
 
 ## Todos
 
-- [ ] Wait for approval before starting T2.
+- [ ] Implement T3 domain model and persistence.
 - [ ] Implement CPF bonus after the MVP test suite is passing.
 - [ ] Keep README commands aligned with the real Docker/Gradle setup once code exists.
 

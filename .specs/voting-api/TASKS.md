@@ -64,10 +64,10 @@ T16
 
 **Done when**:
 
-- [ ] `docker compose up --build` starts app and database.
-- [ ] PostgreSQL uses a named volume.
-- [ ] Datasource is configurable by environment variables.
-- [ ] App exposes port `8080`.
+- [x] `docker compose up --build` starts app and database.
+- [x] PostgreSQL uses a named volume.
+- [x] Datasource is configurable by environment variables.
+- [x] App exposes port `8080`.
 
 **Tests**: startup smoke check.  
 **Gate**: `docker compose up --build`.
