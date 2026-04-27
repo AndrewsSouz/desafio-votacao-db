@@ -187,11 +187,11 @@ T16
 
 **Done when**:
 
-- [ ] Validation errors return `400`.
-- [ ] Not found errors return `404`.
-- [ ] Business conflicts return `409`.
-- [ ] Unexpected errors return `500` with safe message.
-- [ ] Error body includes `timestamp`, `status`, `error`, `message`, `path`.
+- [x] Validation errors return `400`.
+- [x] Not found errors return `404`.
+- [x] Business conflicts return `409`.
+- [x] Unexpected errors return `500` with safe message.
+- [x] Error body includes `timestamp`, `status`, `error`, `message`, `path`.
 
 **Tests**: MockMvc error response assertions.  
 **Gate**: `./gradlew test`.

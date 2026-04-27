@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-27T09:30:51-03:00  
-**Current Work:** T8 complete; waiting for approval to start T9
+**Last Updated:** 2026-04-27T10:55:12-03:00  
+**Current Work:** T9 complete; waiting for approval to start T10
 
 ## Recent Decisions
 
@@ -116,6 +116,13 @@ None.
 **Verification:** Result MockMvc tests passed; `./gradlew test` passed.  
 **Deviation:** None from SPEC/DESIGN.
 
+### T9 consistent error handling (2026-04-27)
+
+**Scope Completed:** Added global REST exception handling with standard `ErrorResponse` bodies for validation failures, malformed JSON/enum payloads, not found responses, business conflicts and unexpected errors.  
+**Rules Covered:** Error responses include `timestamp`, `status`, `error`, `message` and `path`; expected domain rejections are logged without stack traces; unexpected errors are logged at `ERROR` with stack trace and return a safe message.  
+**Verification:** Error handling MockMvc tests passed; `./gradlew test` passed.  
+**Deviation:** None from SPEC/DESIGN.
+
 ## Known Risks
 
 ### R-001: Duplicate votes under concurrency
@@ -141,7 +148,7 @@ None.
 
 ## Todos
 
-- [ ] Wait for approval before starting T9.
+- [ ] Wait for approval before starting T10.
 - [ ] Implement CPF bonus after the MVP test suite is passing.
 - [ ] Keep README commands aligned with the real Docker/Gradle setup once code exists.
 
