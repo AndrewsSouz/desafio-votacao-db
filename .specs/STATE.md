@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-26T21:18:51-03:00  
-**Current Work:** T3 complete; waiting for approval to start T4
+**Last Updated:** 2026-04-26T21:26:11-03:00  
+**Current Work:** T4 complete; waiting for approval to start T5
 
 ## Recent Decisions
 
@@ -47,6 +47,13 @@
 **Trade-off:** Enum value names become part of the database contract.  
 **Impact:** Future vote choices require an explicit enum/database compatibility review.
 
+### AD-007: MVP vote DTO excludes CPF until bonus flow (2026-04-26)
+
+**Decision:** Keep `CreateVoteRequest` with `associateId` and `choice` only for the MVP DTO task.  
+**Reason:** T4 explicitly states that CPF is added later by the CPF bonus task sequence.  
+**Trade-off:** The final vote request contract will change in T13.  
+**Impact:** Vote controller/service tests before T13 should not require CPF.
+
 ## Active Blockers
 
 None.
@@ -74,6 +81,13 @@ None.
 **Verification:** Repository-focused JPA tests passed; `./gradlew test` passed.  
 **Deviation:** None from SPEC/DESIGN.
 
+### T4 API DTOs and validation (2026-04-26)
+
+**Scope Completed:** Added request and response DTOs for agenda creation, session opening, voting, result and standard error responses.  
+**Rules Covered:** Agenda title is non-blank; session duration is optional but positive when present; MVP vote request requires associate ID and valid `SIM`/`NAO` choice.  
+**Verification:** MockMvc DTO validation tests passed; `./gradlew test` passed.  
+**Deviation:** None from TASKS. CPF remains deferred to T13 as planned.
+
 ## Known Risks
 
 ### R-001: Duplicate votes under concurrency
@@ -99,7 +113,7 @@ None.
 
 ## Todos
 
-- [ ] Wait for approval before starting T4.
+- [ ] Wait for approval before starting T5.
 - [ ] Implement CPF bonus after the MVP test suite is passing.
 - [ ] Keep README commands aligned with the real Docker/Gradle setup once code exists.
 

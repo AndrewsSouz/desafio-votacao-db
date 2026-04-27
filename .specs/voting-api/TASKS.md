@@ -98,11 +98,11 @@ T16
 
 **Done when**:
 
-- [ ] `CreateAgendaRequest` requires non-blank title.
-- [ ] `OpenSessionRequest` accepts optional positive `durationMinutes`.
-- [ ] MVP `CreateVoteRequest` requires non-blank `associateId` and valid choice.
-- [ ] CPF bonus later extends `CreateVoteRequest` with required `cpf`.
-- [ ] Response DTOs match `.specs/voting-api/SPEC.md`.
+- [x] `CreateAgendaRequest` requires non-blank title.
+- [x] `OpenSessionRequest` accepts optional positive `durationMinutes`.
+- [x] MVP `CreateVoteRequest` requires non-blank `associateId` and valid choice.
+- [x] CPF bonus later extends `CreateVoteRequest` with required `cpf`.
+- [x] Response DTOs match `.specs/voting-api/SPEC.md`.
 
 **Tests**: MockMvc validation scenarios.  
 **Gate**: `./gradlew test`.
