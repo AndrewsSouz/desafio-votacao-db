@@ -4,28 +4,24 @@ import com.desafiovotacao.api.dto.AgendaResponse;
 import com.desafiovotacao.api.dto.CreateAgendaRequest;
 import com.desafiovotacao.domain.Agenda;
 import com.desafiovotacao.repository.AgendaRepository;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-import org.springframework.http.HttpStatus;
 
 @Service
+@Slf4j
+@RequiredArgsConstructor
 public class AgendaService {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(AgendaService.class);
-
     private final AgendaRepository agendaRepository;
-
-    public AgendaService(AgendaRepository agendaRepository) {
-        this.agendaRepository = agendaRepository;
-    }
 
     @Transactional
     public AgendaResponse create(CreateAgendaRequest request) {
         Agenda agenda = agendaRepository.save(new Agenda(request.title(), request.description()));
-        LOGGER.info("Agenda created agendaId={}", agenda.getId());
+        log.info("Agenda created agendaId={}", agenda.getId());
         return toResponse(agenda);
     }
 

@@ -14,6 +14,9 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.time.OffsetDateTime;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(
@@ -27,6 +30,8 @@ import java.time.OffsetDateTime;
                 @Index(name = "idx_votes_agenda_choice", columnList = "agenda_id, choice")
         }
 )
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Vote {
 
     @Id
@@ -47,33 +52,10 @@ public class Vote {
     @Column(nullable = false)
     private OffsetDateTime createdAt;
 
-    protected Vote() {
-    }
-
     public Vote(Agenda agenda, String associateId, VoteChoice choice, OffsetDateTime createdAt) {
         this.agenda = agenda;
         this.associateId = associateId;
         this.choice = choice;
         this.createdAt = createdAt;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public Agenda getAgenda() {
-        return agenda;
-    }
-
-    public String getAssociateId() {
-        return associateId;
-    }
-
-    public VoteChoice getChoice() {
-        return choice;
-    }
-
-    public OffsetDateTime getCreatedAt() {
-        return createdAt;
     }
 }

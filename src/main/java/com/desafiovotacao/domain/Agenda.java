@@ -7,9 +7,14 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.OffsetDateTime;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "agendas")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Agenda {
 
     @Id
@@ -24,28 +29,9 @@ public class Agenda {
     @Column(nullable = false)
     private OffsetDateTime createdAt;
 
-    protected Agenda() {
-    }
-
     public Agenda(String title, String description) {
         this.title = title;
         this.description = description;
         this.createdAt = OffsetDateTime.now();
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public OffsetDateTime getCreatedAt() {
-        return createdAt;
     }
 }

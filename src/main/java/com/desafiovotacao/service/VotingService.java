@@ -10,8 +10,8 @@ import com.desafiovotacao.repository.AgendaRepository;
 import com.desafiovotacao.repository.VoteRepository;
 import com.desafiovotacao.repository.VotingSessionRepository;
 import java.time.OffsetDateTime;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -19,26 +19,14 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
+@Slf4j
+@RequiredArgsConstructor
 public class VotingService {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(VotingService.class);
 
     private final AgendaRepository agendaRepository;
     private final VotingSessionRepository votingSessionRepository;
     private final VoteRepository voteRepository;
     private final CpfEligibilityClient cpfEligibilityClient;
-
-    public VotingService(
-            AgendaRepository agendaRepository,
-            VotingSessionRepository votingSessionRepository,
-            VoteRepository voteRepository,
-            CpfEligibilityClient cpfEligibilityClient
-    ) {
-        this.agendaRepository = agendaRepository;
-        this.votingSessionRepository = votingSessionRepository;
-        this.voteRepository = voteRepository;
-        this.cpfEligibilityClient = cpfEligibilityClient;
-    }
 
     @Transactional
     public VoteResponse vote(Long agendaId, CreateVoteRequest request) {
@@ -49,12 +37,12 @@ public class VotingService {
 
         OffsetDateTime now = OffsetDateTime.now();
         if (votingSessionRepository.findActiveByAgendaId(agendaId, now).isEmpty()) {
-            LOGGER.warn("Vote rejected because voting session is not active agendaId={}", agendaId);
+            log.warn("Vote rejected because voting session is not active agendaId={}", agendaId);
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Nao ha sessao aberta para a pauta");
         }
 
         if (voteRepository.existsByAgendaIdAndAssociateId(agendaId, request.associateId())) {
-            LOGGER.warn(
+            log.warn(
                     "Vote rejected because associate already voted agendaId={} associateId={}",
                     agendaId,
                     request.associateId()
@@ -64,10 +52,10 @@ public class VotingService {
 
         try {
             Vote vote = voteRepository.save(new Vote(agenda, request.associateId(), request.choice(), now));
-            LOGGER.info("Vote accepted agendaId={} associateId={}", agendaId, request.associateId());
+            log.info("Vote accepted agendaId={} associateId={}", agendaId, request.associateId());
             return toResponse(vote);
         } catch (DataIntegrityViolationException exception) {
-            LOGGER.warn(
+            log.warn(
                     "Vote rejected by database uniqueness agendaId={} associateId={}",
                     agendaId,
                     request.associateId()
@@ -79,12 +67,12 @@ public class VotingService {
     private void validateCpfEligibility(String cpf) {
         CpfEligibilityResult result = cpfEligibilityClient.check(cpf);
         if (result == CpfEligibilityResult.INVALID) {
-            LOGGER.warn("Vote rejected because CPF is invalid");
+            log.warn("Vote rejected because CPF is invalid");
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "CPF nao encontrado");
         }
 
         if (result == CpfEligibilityResult.UNABLE_TO_VOTE) {
-            LOGGER.warn("Vote rejected because CPF is unable to vote");
+            log.warn("Vote rejected because CPF is unable to vote");
             throw new ResponseStatusException(HttpStatus.CONFLICT, "CPF nao habilitado para votar");
         }
     }

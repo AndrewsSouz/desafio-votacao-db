@@ -20,6 +20,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.net.URI;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,6 +32,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1/agendas")
 @Tag(name = "Agendas")
+@RequiredArgsConstructor
 @ApiResponses({
         @ApiResponse(
                 responseCode = "400",
@@ -59,18 +61,6 @@ public class AgendaController {
     private final VotingSessionService votingSessionService;
     private final VotingService votingService;
     private final ResultService resultService;
-
-    public AgendaController(
-            AgendaService agendaService,
-            VotingSessionService votingSessionService,
-            VotingService votingService,
-            ResultService resultService
-    ) {
-        this.agendaService = agendaService;
-        this.votingSessionService = votingSessionService;
-        this.votingService = votingService;
-        this.resultService = resultService;
-    }
 
     @PostMapping
     @Operation(
