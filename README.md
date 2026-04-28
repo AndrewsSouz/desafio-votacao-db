@@ -150,6 +150,16 @@ Para apagar os dados locais, execute:
 docker compose down -v
 ```
 
+## Performance
+
+O resultado da votacao usa contagens no banco por `agenda_id` e `choice`, sem carregar votos em memoria. A tabela `votes` possui:
+
+- restricao unica em `(agenda_id, associate_id)` para bloquear votos duplicados;
+- indice em `agenda_id`;
+- indice em `(agenda_id, choice)` para consultas de resultado.
+
+Nao ha cache, mensageria ou processamento assincrono no MVP. Essas opcoes devem ser consideradas apenas com medicao real de carga.
+
 ## Testes
 
 A implementacao inclui testes automatizados com JUnit e MockMvc para os fluxos principais:

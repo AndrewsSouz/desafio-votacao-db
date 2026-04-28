@@ -311,10 +311,10 @@ T16
 
 **Done when**:
 
-- [ ] Result counts remain database-side.
-- [ ] Index strategy is reviewed.
-- [ ] High-volume vote scenario is documented or tested.
-- [ ] No cache or async processing is added without measured need.
+- [x] Result counts remain database-side.
+- [x] Index strategy is reviewed.
+- [x] High-volume vote scenario is documented or tested.
+- [x] No cache or async processing is added without measured need.
 
 **Tests**: targeted performance or repository tests.  
 **Gate**: `./gradlew test`.

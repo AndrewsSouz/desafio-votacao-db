@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-27T14:37:12-03:00  
-**Current Work:** T15 complete; waiting for approval to start T16
+**Last Updated:** 2026-04-27T21:26:38-03:00  
+**Current Work:** T16 complete; waiting for final review
 
 ## Recent Decisions
 
@@ -166,6 +166,13 @@ None.
 **Verification:** `./gradlew test` passed; `./gradlew test --tests OpenApiDocumentationTests` passed; Docker Compose configuration validated with `docker compose config`.  
 **Deviation:** Full `docker compose up --build` was not completed in this environment because Docker daemon socket access failed with `permission denied`.
 
+### T16 performance hardening (2026-04-27)
+
+**Scope Completed:** Reviewed result counting and index strategy, documented performance constraints and added a high-volume repository count test.  
+**Rules Covered:** Result totals remain database-side via `countByAgendaIdAndChoice`; votes keep unique constraint `(agenda_id, associate_id)`, index `agenda_id` and index `(agenda_id, choice)`; no cache, async processing or messaging was added without measurement.  
+**Verification:** High-volume repository test passed; `./gradlew test` passed.  
+**Deviation:** No load-testing tool was added; the MVP keeps performance validation at repository/query strategy level.
+
 ## Known Risks
 
 ### R-001: Duplicate votes under concurrency
@@ -191,9 +198,7 @@ None.
 
 ## Todos
 
-- [ ] Wait for approval before starting T16.
-- [ ] Implement CPF bonus after the MVP test suite is passing.
-- [ ] Keep README commands aligned with the real Docker/Gradle setup once code exists.
+- [ ] Final review before delivery.
 
 ## Preferences
 

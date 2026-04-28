@@ -7,6 +7,8 @@ import com.desafiovotacao.domain.Agenda;
 import com.desafiovotacao.domain.Vote;
 import com.desafiovotacao.domain.VoteChoice;
 import com.desafiovotacao.domain.VotingSession;
+import java.util.ArrayList;
+import java.util.List;
 import java.time.OffsetDateTime;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -103,5 +105,22 @@ class VotingPersistenceTests {
         assertThat(voteRepository.countByAgendaIdAndChoice(agenda.getId(), VoteChoice.SIM)).isEqualTo(2);
         assertThat(voteRepository.countByAgendaIdAndChoice(agenda.getId(), VoteChoice.NAO)).isEqualTo(1);
         assertThat(voteRepository.existsByAgendaIdAndAssociateId(agenda.getId(), "associate-1")).isTrue();
+    }
+
+    @Test
+    void countsHighVolumeVotesByAgendaAndChoiceInDatabase() {
+        Agenda agenda = agendaRepository.save(new Agenda("Pauta com alto volume", null));
+        OffsetDateTime createdAt = OffsetDateTime.parse("2026-04-24T19:31:00-03:00");
+        List<Vote> votes = new ArrayList<>();
+
+        for (int index = 0; index < 1_000; index++) {
+            VoteChoice choice = index < 650 ? VoteChoice.SIM : VoteChoice.NAO;
+            votes.add(new Vote(agenda, "associate-" + index, choice, createdAt));
+        }
+
+        voteRepository.saveAllAndFlush(votes);
+
+        assertThat(voteRepository.countByAgendaIdAndChoice(agenda.getId(), VoteChoice.SIM)).isEqualTo(650);
+        assertThat(voteRepository.countByAgendaIdAndChoice(agenda.getId(), VoteChoice.NAO)).isEqualTo(350);
     }
 }
