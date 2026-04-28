@@ -294,10 +294,10 @@ T16
 
 **Done when**:
 
-- [ ] README commands match actual Docker Compose setup.
-- [ ] API and Swagger URLs are correct.
-- [ ] Example curl commands work.
-- [ ] Persistence behavior is documented.
+- [x] README commands match actual Docker Compose setup.
+- [x] API and Swagger URLs are correct.
+- [x] Example curl commands work.
+- [x] Persistence behavior is documented.
 
 **Tests**: Manually run README commands.  
 **Gate**: `docker compose up --build` and `./gradlew test`.

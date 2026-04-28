@@ -1,117 +1,171 @@
-# Votação
+# Desafio Votacao
 
-## Objetivo
+API REST JSON para gerenciamento de pautas, sessoes de votacao e votos de associados em cooperativas.
 
-No cooperativismo, cada associado possui um voto e as decisões são tomadas em assembleias, por votação. Imagine que você deve criar uma solução para dispositivos móveis para gerenciar e participar dessas sessões de votação.
-Essa solução deve ser executada na nuvem e promover as seguintes funcionalidades através de uma API REST:
+Implementacao simples com Java 21, Spring Boot, Gradle, PostgreSQL, Docker Compose, testes automatizados com JUnit/MockMvc e documentacao OpenAPI/Swagger.
 
-- Cadastrar uma nova pauta
-- Abrir uma sessão de votação em uma pauta (a sessão de votação deve ficar aberta por
-  um tempo determinado na chamada de abertura ou 1 minuto por default)
-- Receber votos dos associados em pautas (os votos são apenas 'Sim'/'Não'. Cada associado
-  é identificado por um id único e pode votar apenas uma vez por pauta)
-- Contabilizar os votos e dar o resultado da votação na pauta
+## Documentacao de planejamento
 
-Para fins de exercício, a segurança das interfaces pode ser abstraída e qualquer chamada para as interfaces pode ser considerada como autorizada. A solução deve ser construída em java, usando Spring-boot, mas os frameworks e bibliotecas são de livre escolha (desde que não infrinja direitos de uso).
+- [.specs/PROJECT.md](.specs/PROJECT.md): resumo de alto nivel do projeto.
+- [.specs/STATE.md](.specs/STATE.md): decisoes, riscos e proximos passos.
+- [.specs/voting-api/PRD.md](.specs/voting-api/PRD.md): contexto de produto e requisitos originais.
+- [.specs/voting-api/SPEC.md](.specs/voting-api/SPEC.md): especificacao funcional rastreavel.
+- [.specs/voting-api/DESIGN.md](.specs/voting-api/DESIGN.md): desenho tecnico da solucao.
+- [.specs/voting-api/TASKS.md](.specs/voting-api/TASKS.md): plano de tarefas antes da implementacao.
 
-É importante que as pautas e os votos sejam persistidos e que não sejam perdidos com o restart da aplicação.
+## API v1
 
-O foco dessa avaliação é a comunicação entre o backend e o aplicativo mobile. Essa comunicação é feita através de mensagens no formato JSON, onde essas mensagens serão interpretadas pelo cliente para montar as telas onde o usuário vai interagir com o sistema. A aplicação cliente não faz parte da avaliação, apenas os componentes do servidor. O formato padrão dessas mensagens será detalhado no anexo 1.
+Todos os endpoints sao versionados com o prefixo `/api/v1`.
 
-## Como proceder
+| Metodo | Endpoint | Descricao |
+| --- | --- | --- |
+| `POST` | `/api/v1/agendas` | Criar uma pauta |
+| `GET` | `/api/v1/agendas/{agendaId}` | Consultar uma pauta |
+| `POST` | `/api/v1/agendas/{agendaId}/sessions` | Abrir uma sessao de votacao |
+| `POST` | `/api/v1/agendas/{agendaId}/votes` | Registrar voto de associado |
+| `GET` | `/api/v1/agendas/{agendaId}/result` | Consultar resultado da pauta |
 
-Por favor, **CLONE** o repositório e implemente sua solução, ao final, notifique a conclusão e envie o link do seu repositório clonado no GitHub, para que possamos analisar o código implementado.
+## Exemplos de uso
 
-Lembre de deixar todas as orientações necessárias para executar o seu código.
+Criar pauta:
 
-### Tarefas bônus
-
-- Tarefa Bônus 1 - Integração com sistemas externos
-  - Criar uma Facade/Client Fake que retorna aleátoriamente se um CPF recebido é válido ou não.
-  - Caso o CPF seja inválido, a API retornará o HTTP Status 404 (Not found). Você pode usar geradores de CPF para gerar CPFs válidos
-  - Caso o CPF seja válido, a API retornará se o usuário pode (ABLE_TO_VOTE) ou não pode (UNABLE_TO_VOTE) executar a operação. Essa operação retorna resultados aleatórios, portanto um mesmo CPF pode funcionar em um teste e não funcionar no outro.
-
-```
-// CPF Ok para votar
-{
-    "status": "ABLE_TO_VOTE
-}
-// CPF Nao Ok para votar - retornar 404 no client tb
-{
-    "status": "UNABLE_TO_VOTE
-}
+```bash
+curl -i -X POST http://localhost:8080/api/v1/agendas \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Aprovar prestacao de contas",
+    "description": "Votacao da prestacao de contas anual"
+  }'
 ```
 
-Exemplos de retorno do serviço
+Abrir sessao com duracao informada:
 
-### Tarefa Bônus 2 - Performance
-
-- Imagine que sua aplicação possa ser usada em cenários que existam centenas de
-  milhares de votos. Ela deve se comportar de maneira performática nesses
-  cenários
-- Testes de performance são uma boa maneira de garantir e observar como sua
-  aplicação se comporta
-
-### Tarefa Bônus 3 - Versionamento da API
-
-○ Como você versionaria a API da sua aplicação? Que estratégia usar?
-
-## O que será analisado
-
-- Simplicidade no design da solução (evitar over engineering)
-- Organização do código
-- Arquitetura do projeto
-- Boas práticas de programação (manutenibilidade, legibilidade etc)
-- Possíveis bugs
-- Tratamento de erros e exceções
-- Explicação breve do porquê das escolhas tomadas durante o desenvolvimento da solução
-- Uso de testes automatizados e ferramentas de qualidade
-- Limpeza do código
-- Documentação do código e da API
-- Logs da aplicação
-- Mensagens e organização dos commits
-
-## Dicas
-
-- Teste bem sua solução, evite bugs
-- Deixe o domínio das URLs de callback passiveis de alteração via configuração, para facilitar
-  o teste tanto no emulador, quanto em dispositivos fisicos.
-  Observações importantes
-- Não inicie o teste sem sanar todas as dúvidas
-- Iremos executar a aplicação para testá-la, cuide com qualquer dependência externa e
-  deixe claro caso haja instruções especiais para execução do mesmo
-  Classificação da informação: Uso Interno
-
-## Anexo 1
-
-### Introdução
-
-A seguir serão detalhados os tipos de tela que o cliente mobile suporta, assim como os tipos de campos disponíveis para a interação do usuário.
-
-### Tipo de tela – FORMULARIO
-
-A tela do tipo FORMULARIO exibe uma coleção de campos (itens) e possui um ou dois botões de ação na parte inferior.
-
-O aplicativo envia uma requisição POST para a url informada e com o body definido pelo objeto dentro de cada botão quando o mesmo é acionado. Nos casos onde temos campos de entrada
-de dados na tela, os valores informados pelo usuário são adicionados ao corpo da requisição. Abaixo o exemplo da requisição que o aplicativo vai fazer quando o botão “Ação 1” for acionado:
-
+```bash
+curl -i -X POST http://localhost:8080/api/v1/agendas/1/sessions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "durationMinutes": 5
+  }'
 ```
-POST http://seudominio.com/ACAO1
+
+`durationMinutes` e uma duracao em minutos. Nao envie timestamp ou data nesse campo.
+O backend calcula `startsAt` e `endsAt` automaticamente e retorna esses campos na resposta.
+
+Abrir sessao com duracao default de 1 minuto:
+
+```bash
+curl -i -X POST http://localhost:8080/api/v1/agendas/1/sessions \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+Registrar voto:
+
+```bash
+curl -i -X POST http://localhost:8080/api/v1/agendas/1/votes \
+  -H "Content-Type: application/json" \
+  -d '{
+    "associateId": "associate-123",
+    "cpf": "12345678901",
+    "choice": "SIM"
+  }'
+```
+
+CPFs usados pelo client fake:
+
+- `12345678901`: CPF valido e apto a votar.
+- `12345678900`: CPF valido, mas sem permissao para votar.
+- `123`: CPF invalido.
+
+Consultar resultado:
+
+```bash
+curl -i http://localhost:8080/api/v1/agendas/1/result
+```
+
+## Respostas de erro
+
+Erros retornam JSON consistente:
+
+```json
 {
-    “campo1”: “valor1”,
-    “campo2”: 123,
-    “idCampoTexto”: “Texto”,
-    “idCampoNumerico: 999
-    “idCampoData”: “01/01/2000”
+  "timestamp": "2026-04-24T19:30:00-03:00",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Sessao de votacao encerrada",
+  "path": "/api/v1/agendas/1/votes"
 }
 ```
 
-Obs: o formato da url acima é meramente ilustrativo e não define qualquer padrão de formato.
+O campo `timestamp` aparece apenas em respostas de erro. Ele nao deve ser enviado em requests.
 
-### Tipo de tela – SELECAO
+## Como executar com Docker
 
-A tela do tipo SELECAO exibe uma lista de opções para que o usuário.
+Pre-requisitos:
 
-O aplicativo envia uma requisição POST para a url informada e com o body definido pelo objeto dentro de cada item da lista de seleção, quando o mesmo é acionado, semelhando ao funcionamento dos botões da tela FORMULARIO.
+- Docker
+- Docker Compose
 
-# desafio-votacao
+Subir aplicacao e banco PostgreSQL:
+
+```bash
+docker compose up --build
+```
+
+A aplicacao fica disponivel em:
+
+- API: `http://localhost:8080/api/v1`
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+- OpenAPI JSON: `http://localhost:8080/v3/api-docs`
+
+Se o Swagger UI exibir `No operations defined in spec!` ou o titulo `OpenAPI definition`,
+pare qualquer container antigo e recrie a aplicacao:
+
+```bash
+docker compose down
+docker compose up --build --force-recreate
+```
+
+Parar os containers:
+
+```bash
+docker compose down
+```
+
+Remover tambem os dados persistidos do PostgreSQL local:
+
+```bash
+docker compose down -v
+```
+
+## Persistencia
+
+No Docker Compose, a aplicacao usa PostgreSQL no servico `postgres`, com banco `desafio_votacao`, usuario `desafio` e senha `desafio`.
+
+Pautas, sessoes e votos sao persistidos no volume nomeado `postgres-data`, entao os dados continuam disponiveis apos `docker compose stop` ou restart dos containers.
+
+Para apagar os dados locais, execute:
+
+```bash
+docker compose down -v
+```
+
+## Testes
+
+A implementacao inclui testes automatizados com JUnit e MockMvc para os fluxos principais:
+
+- criar pauta;
+- abrir sessao com duracao informada;
+- abrir sessao com duracao default;
+- registrar votos `SIM` e `NAO`;
+- bloquear voto duplicado;
+- bloquear voto sem sessao aberta ou com sessao expirada;
+- consultar resultado;
+- validar formato de erros;
+- validar CPF fake invalido, sem permissao e apto a votar.
+
+Rodar os testes:
+
+```bash
+./gradlew test
+```

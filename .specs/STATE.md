@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-27T13:38:30-03:00  
-**Current Work:** T14 complete; waiting for approval to start T15
+**Last Updated:** 2026-04-27T14:37:12-03:00  
+**Current Work:** T15 complete; waiting for approval to start T16
 
 ## Recent Decisions
 
@@ -159,6 +159,13 @@ None.
 **Verification:** Full test suite passed with `./gradlew test`.  
 **Deviation:** None from SPEC/DESIGN.
 
+### T15 README execution instructions (2026-04-27)
+
+**Scope Completed:** Updated README execution guidance to match the implemented Docker Compose runtime, API URLs, Swagger URLs, CPF vote request contract and persistence behavior.  
+**Rules Covered:** README uses real `docker compose up --build`, `docker compose down`, `docker compose down -v`, `/api/v1` endpoint examples with CPF, Swagger/OpenAPI URLs and a stale Swagger UI troubleshooting note.  
+**Verification:** `./gradlew test` passed; `./gradlew test --tests OpenApiDocumentationTests` passed; Docker Compose configuration validated with `docker compose config`.  
+**Deviation:** Full `docker compose up --build` was not completed in this environment because Docker daemon socket access failed with `permission denied`.
+
 ## Known Risks
 
 ### R-001: Duplicate votes under concurrency
@@ -184,7 +191,7 @@ None.
 
 ## Todos
 
-- [ ] Wait for approval before starting T15.
+- [ ] Wait for approval before starting T16.
 - [ ] Implement CPF bonus after the MVP test suite is passing.
 - [ ] Keep README commands aligned with the real Docker/Gradle setup once code exists.
 
