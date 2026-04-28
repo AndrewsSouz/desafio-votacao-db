@@ -163,6 +163,8 @@ class VoteControllerTests {
                                 }
                                 """))
                 .andExpect(status().isConflict());
+
+        assertThat(voteRepository.count()).isZero();
     }
 
     @Test

@@ -82,6 +82,20 @@ class VotingSessionControllerTests {
     }
 
     @Test
+    void rejectsDurationAboveOneDay() throws Exception {
+        Long agendaId = createAgenda();
+
+        mockMvc.perform(post("/api/v1/agendas/{agendaId}/sessions", agendaId)
+                        .contentType("application/json")
+                        .content("""
+                                {
+                                  "durationMinutes": 1441
+                                }
+                                """))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void rejectsOpeningSessionWhenActiveSessionAlreadyExists() throws Exception {
         Long agendaId = createAgenda();
         mockMvc.perform(post("/api/v1/agendas/{agendaId}/sessions", agendaId)

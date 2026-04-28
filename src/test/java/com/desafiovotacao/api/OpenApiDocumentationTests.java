@@ -41,6 +41,8 @@ class OpenApiDocumentationTests {
                 .andExpect(jsonPath("$.components.schemas", hasKey("OpenSessionRequest")))
                 .andExpect(jsonPath("$.components.schemas", hasKey("CreateVoteRequest")))
                 .andExpect(jsonPath("$.components.schemas", hasKey("ErrorResponse")))
+                .andExpect(jsonPath("$.components.schemas.OpenSessionRequest.properties.durationMinutes.example").value(5))
+                .andExpect(jsonPath("$.components.schemas.OpenSessionRequest.properties.durationMinutes.maximum").value(1440))
                 .andExpect(jsonPath("$.paths['/api/v1/agendas'].post.requestBody.content['application/json'].schema['$ref']").exists())
                 .andExpect(jsonPath("$.paths['/api/v1/agendas/{agendaId}/sessions'].post.requestBody.content['application/json'].schema['$ref']").exists())
                 .andExpect(jsonPath("$.paths['/api/v1/agendas/{agendaId}/votes'].post.requestBody.content['application/json'].schema['$ref']").exists());

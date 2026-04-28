@@ -80,6 +80,20 @@ class VotingPersistenceTests {
     }
 
     @Test
+    void doesNotFindActiveSessionWhenCurrentTimeIsEqualToEndTime() {
+        Agenda agenda = agendaRepository.save(new Agenda("Pauta encerrada", null));
+        OffsetDateTime endsAt = OffsetDateTime.parse("2026-04-24T19:35:00-03:00");
+        votingSessionRepository.save(new VotingSession(
+                agenda,
+                endsAt.minusMinutes(5),
+                endsAt
+        ));
+
+        assertThat(votingSessionRepository.findActiveByAgendaId(agenda.getId(), endsAt))
+                .isEmpty();
+    }
+
+    @Test
     void countsVotesByAgendaAndChoice() {
         Agenda agenda = agendaRepository.save(new Agenda("Pauta com votos", null));
         voteRepository.save(new Vote(agenda, "associate-1", VoteChoice.SIM, OffsetDateTime.now()));

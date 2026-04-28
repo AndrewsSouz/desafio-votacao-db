@@ -55,6 +55,18 @@ class DtoValidationMockMvcTests {
     }
 
     @Test
+    void openSessionRequestRejectsDurationAboveOneDay() throws Exception {
+        mockMvc.perform(post("/dto/sessions")
+                        .contentType("application/json")
+                        .content("""
+                                {
+                                  "durationMinutes": 1441
+                                }
+                                """))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void createVoteRequestRequiresAssociateId() throws Exception {
         mockMvc.perform(post("/dto/votes")
                         .contentType("application/json")
