@@ -118,14 +118,6 @@ A aplicacao fica disponivel em:
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
 - OpenAPI JSON: `http://localhost:8080/v3/api-docs`
 
-Se o Swagger UI exibir `No operations defined in spec!` ou o titulo `OpenAPI definition`,
-pare qualquer container antigo e recrie a aplicacao:
-
-```bash
-docker compose down
-docker compose up --build --force-recreate
-```
-
 Parar os containers:
 
 ```bash
