@@ -1,7 +1,7 @@
 # TASKS - Sistema de Votacao para Cooperativas
 
 **Design**: `.specs/voting-api/DESIGN.md`  
-**Status**: Draft - aguardando aprovacao para implementar
+**Status**: Implemented
 
 ## Execution Plan
 
@@ -29,7 +29,7 @@ T9 -> T10 -> T11
 T11 -> T12 -> T13 -> T14
 ```
 
-### Phase 5: Final Documentation and Deferred Performance
+### Phase 5: Final Documentation and Performance
 
 ```text
 T14 -> T15
@@ -302,7 +302,7 @@ T16
 **Tests**: Manually run README commands.  
 **Gate**: `docker compose up --build` and `./gradlew test`.
 
-### T16: Deferred bonus - performance hardening
+### T16: Performance hardening
 
 **What**: Add performance-focused checks and optional load/performance notes.  
 **Where**: repositories, database indexes, docs/tests.  
@@ -344,7 +344,7 @@ T16
 | VOTE-19 | T13, T14 | MockMvc |
 | VOTE-20 | T13, T14 | MockMvc |
 | VOTE-21 | T12, T13 | unit + review |
-| VOTE-22 | T16 | deferred |
+| VOTE-22 | T16 | repository/performance documentation |
 
 ## Implementation Guardrails
 
@@ -353,5 +353,5 @@ T16
 - Let database constraints reinforce important invariants.
 - Implement CPF fake only after the MVP test suite is passing.
 - Keep CPF integration behind `CpfEligibilityClient`; do not call the fake implementation directly from the voting service.
-- Keep performance extras deferred until MVP and CPF bonus are complete.
+- Keep performance extras limited to measured/simple improvements unless a future load test justifies more complexity.
 - Do not change API versioning away from `/api/v1` without updating SPEC, DESIGN, TASKS and README.

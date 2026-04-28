@@ -183,30 +183,30 @@ Cooperativas precisam registrar pautas, abrir sessoes de votacao e contabilizar 
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| VOTE-01 | Criar pauta | Design | Pending |
-| VOTE-02 | Consultar pauta | Design | Pending |
-| VOTE-03 | Abrir sessao com duracao informada | Design | Pending |
-| VOTE-04 | Abrir sessao com duracao default | Design | Pending |
-| VOTE-05 | Bloquear sessao para pauta inexistente | Design | Pending |
-| VOTE-06 | Bloquear sessao ativa duplicada | Design | Pending |
-| VOTE-07 | Registrar voto valido | Design | Pending |
-| VOTE-08 | Bloquear voto invalido | Design | Pending |
-| VOTE-09 | Bloquear voto sem sessao aberta ou expirada | Design | Pending |
-| VOTE-10 | Bloquear voto duplicado por associado e pauta | Design | Pending |
-| VOTE-11 | Consultar resultado | Design | Pending |
-| VOTE-12 | Persistir dados em PostgreSQL | Design | Pending |
-| VOTE-13 | Padronizar erros JSON | Design | Pending |
-| VOTE-14 | Registrar logs relevantes | Design | Pending |
-| VOTE-15 | Documentar API com OpenAPI/Swagger | Design | Pending |
-| VOTE-16 | Cobrir fluxos com JUnit e MockMvc | Tasks | Pending |
-| VOTE-17 | Executar com Docker Compose | Tasks | Pending |
-| VOTE-18 | Validar CPF invalido via fake client | Tasks | Pending |
-| VOTE-19 | Bloquear CPF valido com status `UNABLE_TO_VOTE` | Tasks | Pending |
-| VOTE-20 | Permitir CPF valido com status `ABLE_TO_VOTE` | Tasks | Pending |
-| VOTE-21 | Manter CPF client atras de interface/facade | Design | Pending |
-| VOTE-22 | Planejar bonus performance | Tasks | Deferred |
+| VOTE-01 | Criar pauta | Design | Done |
+| VOTE-02 | Consultar pauta | Design | Done |
+| VOTE-03 | Abrir sessao com duracao informada | Design | Done |
+| VOTE-04 | Abrir sessao com duracao default | Design | Done |
+| VOTE-05 | Bloquear sessao para pauta inexistente | Design | Done |
+| VOTE-06 | Bloquear sessao ativa duplicada | Design | Done |
+| VOTE-07 | Registrar voto valido | Design | Done |
+| VOTE-08 | Bloquear voto invalido | Design | Done |
+| VOTE-09 | Bloquear voto sem sessao aberta ou expirada | Design | Done |
+| VOTE-10 | Bloquear voto duplicado por associado e pauta | Design | Done |
+| VOTE-11 | Consultar resultado | Design | Done |
+| VOTE-12 | Persistir dados em PostgreSQL | Design | Done |
+| VOTE-13 | Padronizar erros JSON | Design | Done |
+| VOTE-14 | Registrar logs relevantes | Design | Done |
+| VOTE-15 | Documentar API com OpenAPI/Swagger | Design | Done |
+| VOTE-16 | Cobrir fluxos com JUnit e MockMvc | Tasks | Done |
+| VOTE-17 | Executar com Docker Compose | Tasks | Done |
+| VOTE-18 | Validar CPF invalido via fake client | Tasks | Done |
+| VOTE-19 | Bloquear CPF valido com status `UNABLE_TO_VOTE` | Tasks | Done |
+| VOTE-20 | Permitir CPF valido com status `ABLE_TO_VOTE` | Tasks | Done |
+| VOTE-21 | Manter CPF client atras de interface/facade | Design | Done |
+| VOTE-22 | Planejar bonus performance | Tasks | Done |
 
-**Coverage**: 22 total, 17 mapeados para MVP, 4 mapeados para CPF bonus, 1 diferido como performance bonus.
+**Coverage**: 22 total, 17 mapeados para MVP, 4 mapeados para CPF bonus, 1 mapeado para performance bonus.
 
 ## Success Criteria
 

@@ -109,7 +109,7 @@ Usuário consulta resultado da votação
 
 * RNF01: API REST em JSON
 * RNF02: Baixa complexidade (evitar overengineering)
-* RNF03: Código organizado e legível
+* RNF03: Código organizado, legível e com baixo boilerplate
 * RNF04: Tratamento de erros consistente
 * RNF05: Logs de execução
 * RNF06: Testes automatizados
@@ -125,7 +125,7 @@ Usuário consulta resultado da votação
 * Retornar:
 
   * `ABLE_TO_VOTE`
-  * `UNABLE_TO_VOTE` (404)
+  * `UNABLE_TO_VOTE`
 
 ### 9.2 Performance
 

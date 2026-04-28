@@ -1,9 +1,16 @@
 # State
 
-**Last Updated:** 2026-04-27T21:26:38-03:00  
-**Current Work:** T16 complete; waiting for final review
+**Last Updated:** 2026-04-27T21:45:41-03:00
+**Current Work:** Documentation/spec review after Lombok refactor
 
 ## Recent Decisions
+
+### AD-008: Lombok for boilerplate reduction (2026-04-27)
+
+**Decision:** Use Lombok for entity getters/protected JPA constructors, constructor injection and SLF4J log fields.
+**Reason:** Reduces boilerplate while keeping DTO records and domain constructors explicit.
+**Trade-off:** Build now depends on Lombok annotation processing.
+**Impact:** Avoid `@Data`, public setters or generated all-args constructors on JPA entities unless a future change explicitly needs them.
 
 ### AD-001: REST JSON API v1 (2026-04-24)
 
@@ -33,11 +40,11 @@
 **Trade-off:** Vote request will gain CPF validation after the initial MVP task sequence.  
 **Impact:** Voting service must depend on a `CpfEligibilityClient` interface and tests must cover invalid CPF, `UNABLE_TO_VOTE` and `ABLE_TO_VOTE`.
 
-### AD-005: Performance bonus remains deferred (2026-04-25)
+### AD-005: Performance bonus sequenced after MVP and CPF (2026-04-25)
 
-**Decision:** Performance hardening remains deferred until MVP and CPF bonus are complete.  
+**Decision:** Performance hardening was deferred until MVP and CPF bonus were complete, then implemented with database-side counts, indexes and repository-level high-volume coverage.
 **Reason:** The project should stay simple and avoid premature optimization.  
-**Trade-off:** High-volume tests are not part of the first implementation pass.  
+**Trade-off:** Full load testing is not part of the implementation pass.
 **Impact:** Keep database-side counts and constraints, but do not add cache, async processing or load tooling yet.
 
 ### AD-006: Database-backed vote invariants (2026-04-26)
@@ -192,13 +199,12 @@ None.
 
 ## Deferred Ideas
 
-- [ ] Add high-volume/performance test scenario after MVP.
 - [ ] Consider Testcontainers for PostgreSQL integration tests after basic MockMvc coverage is stable.
 - [ ] Add database migration tooling if schema evolution becomes necessary.
 
 ## Todos
 
-- [ ] Final review before delivery.
+- [ ] Final delivery review.
 
 ## Preferences
 

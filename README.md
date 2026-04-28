@@ -2,7 +2,7 @@
 
 API REST JSON para gerenciamento de pautas, sessoes de votacao e votos de associados em cooperativas.
 
-Implementacao simples com Java 21, Spring Boot, Gradle, PostgreSQL, Docker Compose, testes automatizados com JUnit/MockMvc e documentacao OpenAPI/Swagger.
+Implementacao simples com Java 21, Spring Boot, Gradle, PostgreSQL, Docker Compose, Lombok, testes automatizados com JUnit/MockMvc e documentacao OpenAPI/Swagger.
 
 ## Documentacao de planejamento
 
@@ -11,7 +11,7 @@ Implementacao simples com Java 21, Spring Boot, Gradle, PostgreSQL, Docker Compo
 - [.specs/voting-api/PRD.md](.specs/voting-api/PRD.md): contexto de produto e requisitos originais.
 - [.specs/voting-api/SPEC.md](.specs/voting-api/SPEC.md): especificacao funcional rastreavel.
 - [.specs/voting-api/DESIGN.md](.specs/voting-api/DESIGN.md): desenho tecnico da solucao.
-- [.specs/voting-api/TASKS.md](.specs/voting-api/TASKS.md): plano de tarefas antes da implementacao.
+- [.specs/voting-api/TASKS.md](.specs/voting-api/TASKS.md): plano de tarefas e matriz de validacao da implementacao.
 
 ## API v1
 

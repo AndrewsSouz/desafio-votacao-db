@@ -1,7 +1,7 @@
 # DESIGN - Sistema de Votacao para Cooperativas
 
 **Spec**: `.specs/voting-api/SPEC.md`  
-**Status**: Draft
+**Status**: Implemented
 
 ## Architecture Overview
 
@@ -28,6 +28,7 @@ graph TD
 | Framework | Spring Boot | API REST, validacao, JPA, testes e configuracao simples. |
 | Database | PostgreSQL | Persistencia relacional confiavel. |
 | Persistence | Spring Data JPA | Menos boilerplate e bom encaixe com Spring Boot. |
+| Boilerplate | Lombok | Reduz getters, construtores de injecao e loggers sem alterar contratos REST. |
 | API docs | Springdoc OpenAPI | Swagger UI e `/v3/api-docs` com baixa complexidade. |
 | Tests | JUnit 5, MockMvc | Cobertura dos contratos REST e regras principais. |
 | Runtime local | Docker Compose | Sobe app e banco com um comando. |
@@ -134,7 +135,7 @@ graph TD
 
 - Unique constraint em `(agenda_id, associate_id)`.
 - Indice em `agenda_id`.
-- Indice opcional em `(agenda_id, choice)` para contagem.
+- Indice em `(agenda_id, choice)` para contagem.
 
 ## REST Contracts
 
@@ -232,7 +233,7 @@ Response `200 OK`:
 | Error Scenario | HTTP | Handling |
 | --- | --- | --- |
 | Payload invalido | `400 Bad Request` | Bean Validation + `ErrorResponse`. |
-| Pauta inexistente | `404 Not Found` | Excecao de dominio `AgendaNotFoundException`. |
+| Pauta inexistente | `404 Not Found` | `ResponseStatusException` traduzida pelo handler global. |
 | Sessao ativa duplicada | `409 Conflict` | Service rejeita se houver sessao ativa. |
 | Voto sem sessao aberta | `409 Conflict` | Service verifica sessao antes de persistir. |
 | Voto em sessao expirada | `409 Conflict` | Service compara `now` com `endsAt`. |
